@@ -3,10 +3,15 @@
 
 MySQL支持Stored Function和Stored Procedure.它们统称为Stored Routine(存储程序)或者Stored Object(存储对象)。
 
-特点：
+== 特点
 
 - 每个存储对象属于一个数据库，如果要引用其他数据库的存储对象，使用``database_name.stored_object_name``
 - 数据库删除，其附属的存储对象全部删除
+
+== 使用场景
+
+1. 不同语言写的程序使用相同的逻辑
+2. 安全是最重要的指标，比如银行。程序只能调用过程，而不能直接操作表（TABLE）
 
 == Stored Procedure
 
