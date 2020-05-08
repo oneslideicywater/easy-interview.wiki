@@ -1,0 +1,51 @@
+= Stored Procedure
+:toc:
+
+MySQL支持Stored Function和Stored Procedure.它们统称为Stored Routine(存储程序)或者Stored Object(存储对象)。
+
+特点：
+
+- 每个存储对象属于一个数据库，如果要引用其他数据库的存储对象，使用``database_name.stored_object_name``
+- 数据库删除，其附属的存储对象全部删除
+
+== Stored Procedure
+
+=== 如何定义一个存储过程？ 
+
+[source,sql]
+----
+CREATE PROCEDURE dorepeat ( p1 INT ) BEGIN
+	
+	SET @x = 0;
+	REPEAT
+		SET @x = @x + 1;
+		UNTIL @x > p1 
+	END REPEAT;
+
+END;
+----
+
+=== 如何调用一个存储过程
+
+[source,sql]
+----
+CALL dorepeat(5);
+-- 测试结果
+SELECT @x
+----
+
+== Stored Function
+
+=== 如何定义一个存储函数？
+
+[source,sql]
+----
+CREATE FUNCTION hello (s CHAR ( 20 )) RETURNS CHAR ( 50 ) DETERMINISTIC RETURN CONCAT( 'hello', s, '!' );
+----
+
+=== 如何调用一个存储函数？
+
+[source,sql]
+----
+SELECT hello ( 'word' ) AS greet;
+----
