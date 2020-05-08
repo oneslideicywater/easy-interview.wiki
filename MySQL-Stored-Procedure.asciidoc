@@ -49,3 +49,14 @@ CREATE FUNCTION hello (s CHAR ( 20 )) RETURNS CHAR ( 50 ) DETERMINISTIC RETURN C
 ----
 SELECT hello ( 'word' ) AS greet;
 ----
+
+== 如何查看存储对象？
+
+[source,sql]
+----
+SHOW CREATE PROCEDURE XXX;
+SHOW CREATE FUNCTION XXX;
+----
+
+
+
