@@ -63,5 +63,76 @@ SHOW CREATE PROCEDURE XXX;
 SHOW CREATE FUNCTION XXX;
 ----
 
+== 触发器
+
+=== 触发器的语法
+
+[source,sql]
+----
+CREATE
+    [DEFINER = user]
+    TRIGGER trigger_name
+    trigger_time trigger_event
+    ON tbl_name FOR EACH ROW
+    [trigger_order]
+    trigger_body
+
+trigger_time: { BEFORE | AFTER }
+
+trigger_event: { INSERT | UPDATE | DELETE }
+
+trigger_order: { FOLLOWS | PRECEDES } other_trigger_name
+----
+
+参考： https://dev.mysql.com/doc/refman/8.0/en/create-trigger.html[CREATE TRIGGER]
+
+=== 简单的例子
+
+触发器是附属在表上面的。我们定义了两个表，当插入到表``login``的时候，定义一个触发器插入到表``login_info``。
+
+[source,sql]
+----
+-- trigger test
+
+CREATE TABLE login(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	name char(20),
+);
+
+CREATE TABLE login_info(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	login TIMESTAMP
+);
+----
+
+定义一个触发器
+
+[source,sql]
+----
+DROP TRIGGER IF EXISTS timelogger;
+CREATE TRIGGER timelogger 
+AFTER INSERT
+ON login FOR EACH ROW
+BEGIN
+	-- trigger body
+	DECLARE lastId INT;
+        -- NEW代表新插入的行
+        SET lastId=NEW.id;
+	INSERT INTO login_info VALUES(lastId,NOW());
+END
+
+
+-- insert into login table to test trigger "timelogger"
+
+INSERT INTO login(name) VALUES("oneslide");
+
+----
+
+[WARNING]
+触发器定义在login表中，所以触发器定义体中，不能对login表操作
+
+
+
+
 
 
