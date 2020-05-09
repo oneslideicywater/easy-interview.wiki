@@ -128,18 +128,18 @@ call exampass(6);
 
 CREATE PROCEDURE looptest()
 BEGIN
-	DECLARE done INT DEFAULT FALSE;
-  DECLARE stuId INT;
-  DECLARE score_temp int;
-  DECLARE stu_cursor CURSOR FOR select id,score from student;
-  DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
-  OPEN stu_cursor;
+    DECLARE done INT DEFAULT FALSE;
+    DECLARE stuId INT;
+    DECLARE score_temp int;
+    DECLARE stu_cursor CURSOR FOR select id,score from student;
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+    OPEN stu_cursor;
 
-	read_loop: LOOP
-    FETCH stu_cursor INTO stuId, score_temp;
-    IF  done THEN LEAVE read_loop; END IF;
-    IF score_temp <60 THEN update student set  label ='C' where id = stuId;
-    ELSE update student set label ='A' where id = stuId;
+    read_loop: LOOP
+        FETCH stu_cursor INTO stuId, score_temp;
+        IF  done THEN LEAVE read_loop; END IF;
+        IF score_temp <60 THEN update student set  label ='C' where id = stuId;
+        ELSE update student set label ='A' where id = stuId;
     END IF;
   END LOOP;
   CLOSE stu_cursor;
